@@ -9,8 +9,11 @@ package frc.robot;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.wpilibj.GenericHID;
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.simulation.JoystickSim;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.button.CommandJoystick;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
@@ -35,7 +38,8 @@ public class RobotContainer {
   private final Arm arm = new Arm();
 
   // Controller
-  private final CommandXboxController controller = new CommandXboxController(0);
+  private final CommandXboxController DriveController = new CommandXboxController(0);
+  private final Joystick ArmController = new Joystick(1);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -90,9 +94,9 @@ public class RobotContainer {
     // Default command, normal arcade drive
     drive.setDefaultCommand(
         DriveCommands.arcadeDrive(
-            drive, () -> -controller.getLeftY(), () -> -controller.getRightX()));
+            drive, () -> -DriveController.getLeftY(), () -> -DriveController.getRightX()));
 
-    arm.setDefaultCommand(arm.MoveArm(() -> -controller.getLeftY()));
+    arm.setDefaultCommand(arm.MoveArm(() -> -ArmController.getY()));
   }
 
   /**

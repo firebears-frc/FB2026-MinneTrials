@@ -28,7 +28,12 @@ public class Arm extends SubsystemBase {
     return Commands.run(
         () -> {
           double power = supplier.getAsDouble();
-          ArmMotor.set(ControlMode.PercentOutput, power);
+          if(Math.abs(power)>0.05){
+             ArmMotor.set(ControlMode.PercentOutput, power);
+          }
+          else {
+            ArmMotor.set(ControlMode.PercentOutput,0);
+          }
         });
   }
 }
