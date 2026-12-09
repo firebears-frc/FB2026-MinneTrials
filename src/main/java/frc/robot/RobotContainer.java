@@ -14,6 +14,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.DriveDistance;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveIO;
 import frc.robot.subsystems.drive.DriveIOSim;
@@ -73,6 +74,10 @@ public class RobotContainer {
         "Drive SysId (Dynamic Forward)", drive.sysIdDynamic(SysIdRoutine.Direction.kForward));
     autoChooser.addOption(
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
+    autoChooser.addOption("Auto Forward 2", new DriveDistance(2.0, drive));
+    autoChooser.addOption("Auto Forward 4", new DriveDistance(5.0, drive));
+    autoChooser.addOption("Auto Forward 7", new DriveDistance(7.0, drive));
+    autoChooser.addOption("Auto Forward 10", new DriveDistance(10.0, drive));
 
     // Configure the button bindings
     configureButtonBindings();
