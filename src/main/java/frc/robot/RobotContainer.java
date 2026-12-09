@@ -11,9 +11,11 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.subsystems.Roller;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveIO;
 import frc.robot.subsystems.drive.DriveIOSim;
@@ -31,6 +33,7 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 public class RobotContainer {
   // Subsystems
   private final Drive drive;
+  private final Roller Roller;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -44,16 +47,19 @@ public class RobotContainer {
       case REAL:
         // Real robot, instantiate hardware IO implementations
         drive = new Drive(new DriveIOTalonSRX(), new GyroIONavX());
+        Roller = new Roller();
         break;
 
       case SIM:
         // Sim robot, instantiate physics sim IO implementations
         drive = new Drive(new DriveIOSim(), new GyroIO() {});
+        Roller = new Roller();
         break;
 
       default:
         // Replayed robot, disable IO implementations
         drive = new Drive(new DriveIO() {}, new GyroIO() {});
+        Roller = new Roller();
         break;
     }
 
@@ -89,6 +95,16 @@ public class RobotContainer {
     drive.setDefaultCommand(
         DriveCommands.arcadeDrive(
             drive, () -> -controller.getLeftY(), () -> -controller.getRightX()));
+
+    controller
+        .rightTrigger()
+        .onTrue(new InstantCommand(() -> Roller.StartMoter()))
+        .onFalse(new InstantCommand(() -> Roller.StopMoter()));
+
+    controller
+        .leftTrigger()
+        .onTrue(new InstantCommand(() -> Roller.ReverseMoter()))
+        .onFalse(new InstantCommand(() -> Roller.StopMoter()));
   }
 
   /**
