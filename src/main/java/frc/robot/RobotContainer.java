@@ -81,9 +81,8 @@ public class RobotContainer {
     autoChooser.addOption(
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
     autoChooser.addOption("Auto Forward 2", new DriveDistance(2.0, drive));
-    autoChooser.addOption("Auto Forward 4", new DriveDistance(5.0, drive));
-    autoChooser.addOption("Auto Forward 7", new DriveDistance(7.0, drive));
-    autoChooser.addOption("Auto Forward 10", new DriveDistance(10.0, drive));
+    autoChooser.addOption("Auto Forward 1", new DriveDistance(1.0, drive));
+    autoChooser.addOption("Auto Forward 0.5", new DriveDistance(0.5, drive));
 
     // Configure the button bindings
     configureButtonBindings();
@@ -111,9 +110,17 @@ public class RobotContainer {
         .onTrue(new InstantCommand(() -> Roller.ReverseMoter()))
         .onFalse(new InstantCommand(() -> Roller.StopMoter()));
 
-       controller
-        .a()
-        .onTrue(new InstantCommand(() -> new DriveDistance(2.0, drive)));
+    controller
+        .rightBumper()
+        .onTrue(new InstantCommand(() -> Roller.SlowMoter()))
+        .onFalse(new InstantCommand(() -> Roller.StopMoter()));
+
+    controller
+        .leftBumper()
+        .onTrue(new InstantCommand(() -> Roller.SlowReverseMoter()))
+        .onFalse(new InstantCommand(() -> Roller.StopMoter()));
+
+    controller.a().onTrue(new DriveDistance(1.0, drive));
   }
 
   /**

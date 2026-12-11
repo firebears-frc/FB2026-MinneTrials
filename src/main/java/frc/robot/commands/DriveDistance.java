@@ -37,7 +37,7 @@ public class DriveDistance extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    m_drive.runOpenLoop(0.5, 0.5);
+    m_drive.runOpenLoop(6.0, 6.0);
   }
 
   // Called once the command ends or is interrupted.
