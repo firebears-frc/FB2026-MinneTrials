@@ -13,7 +13,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Roller extends SubsystemBase {
 
-private final TalonSRX RollerMoter = new TalonSRX(5); // check canid
+private final TalonSRX RollerMoter = new TalonSRX(6); // check canid
 
 
   public Roller() { // What to do when we create instance
