@@ -110,6 +110,10 @@ public class RobotContainer {
         .leftTrigger()
         .onTrue(new InstantCommand(() -> Roller.ReverseMoter()))
         .onFalse(new InstantCommand(() -> Roller.StopMoter()));
+
+       controller
+        .a()
+        .onTrue(new InstantCommand(() -> new DriveDistance(2.0, drive)));
   }
 
   /**
