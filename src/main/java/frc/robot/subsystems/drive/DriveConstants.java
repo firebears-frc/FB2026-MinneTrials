@@ -18,10 +18,10 @@ public class DriveConstants {
 
   // Device CAN IDs
   public static final int pigeonCanId = 9;
-  public static final int leftLeaderCanId = 2;
-  public static final int leftFollowerCanId = 3;
-  public static final int rightLeaderCanId = 4;
-  public static final int rightFollowerCanId = 5;
+  public static final int leftLeaderCanId = 4;
+  public static final int leftFollowerCanId = 5;
+  public static final int rightLeaderCanId = 2;
+  public static final int rightFollowerCanId = 3;
 
   // Motor configuration
   public static final int currentLimit = 60;
